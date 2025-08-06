@@ -7,10 +7,10 @@ and uses OpenFlow SDN switches, controlled via the [Ryu](https://ryu-sdn.org/) f
 
 About the project
 ------------------
-- [Why SNACK? (a.k.a. Background)](Background)
-- [Behind SNACK (a.k.a. Technical details)](TechnicalDetails)
-- [SNACK in action (a.k.a. Results)](Results)
-- [Conclusion](Conclusion)
+- [Why SNACK? (a.k.a. Background)](1-Why-SNACK)
+- [Behind SNACK (a.k.a. Technical details)](2-Behind-SNACK)
+- [SNACK in action (a.k.a. Results)](3-SNACK-in-action)
+- [Conclusion](4-Conclusion)
 
 - - -
 

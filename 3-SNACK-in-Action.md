@@ -80,9 +80,9 @@ $ sudo ovs-ofctl dump-flows swO
 | 0        | ARP                                                       | Flood              |                                          | Proactive |
 
 - `host_ip`: Host IP address
-- `socmed_server_ip`: IP address of the social media service that accessed by the host
+- `socmed_server_ip`: IP address of the social media service that is accessed by the host
 - `socmed_dept_subnet`: IP block for hosts inside the social media department
-- `other_dept_subnet`: IP block for hosts in other department
+- `other_dept_subnet`: IP block for hosts in the other department
 - `allow_time`: How long the user can access the site (in seconds)
 - `block_time`: How long the user will be blocked after accessing the service (in seconds)
 
@@ -151,7 +151,7 @@ $ sudo ovs-ofctl dump-flows swISP
 Ping test
 ----------
 
-The system tested using these parameters
+The system tested was using these parameters
 - `allow_time` = 10 secs.
 - `block_time` = 20 secs.
 

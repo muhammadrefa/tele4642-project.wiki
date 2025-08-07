@@ -2,7 +2,7 @@ Behind SNACK
 ================
 
 SNACK employs SDN switches, where the controller is powered by [Ryu](https://ryu-sdn.org/).  
-Consider the office topology in Figure 1, with the internet represented by 4 cloud services.
+Consider the office topology in Figure 1, with the Internet represented by 4 cloud services.
 
 ![Simplified office network topology](assets/office-topo.png "Office network topology, simple version")
 *Figure 1. Office network topology*
@@ -13,7 +13,9 @@ and as the access limiter to the social media services. All switches are connect
 
 When a user intends to access a particular social media service (sending a packet to the IP address of the service),
 if it does not know the address for that particular social media service, its packet will be sent to the controller
-(as per default flow rules). Upon
+(as per default flow rules). Upon learning the corresponding port for the IP address, it will push normal forwarding rules to the switches, with a hard timeout of 3600 seconds (1 hour). However, in our system, if the destination IP address resolves to a social media service, the controller will push an additional rule that will drop packets to that particular destination IP, but with lower priority than the forwarding rule, and having a hard timeout of 7200 seconds (2 hours).
+
+Through this methodology, any user in this network is capable of accessing social media services for 1 hour, before being blocked from accessing those services for another hour.
 
 
 Simulating the network
@@ -109,13 +111,13 @@ Flow table
 -----------
 
 There are 2 types of rules: proactive rules and reactive rules.  
-Proactive rules contains the default rule for a switch to work. Basic forwarding done as a proactive rules.  
-Reactive rules contains the rule that added in certain event. In this case, it used for time-limiting the access
+Proactive rules contains the default rule for a switch to work. Basic forwarding is done as a proactive rule.  
+Reactive rules are rules added due to certain events. In this case, it will be used to limit access via time.
 
-The larger the priority number, the highest the priority.
+The larger the priority number, the higher the priority.
 
 
-The proactive rule pushed when the switch connected to the controller for the first time.
+The proactive rule is pushed when the switch connects to the controller for the first time.
 In Ryu, this event triggers the switch features event.
 ```mermaid
 sequenceDiagram
@@ -136,12 +138,12 @@ c->>swO: Push proactive flow
 swC->>c: Connect
 c->>swC: Push proactive flow
 ```
-For `swS`, `swO`, and `swISP`, the proactive rule contains:
+For `swS`, `swO`, and `swISP`, the proactive rules contains:
 - Basic forwarding rule.  
 
 For the `swCentral`, the
-proactive rule contains:
-- Send packets from `swO` with social media services as the destination to the controller
+proactive rules contains:
+- Send packets from `swO`, that have any of the destination IP addresses of social media services to the controller (if user in O department attempts to access social media)
 - Forward other packets
 
 When the controller receives packet from `swCentral`, the controller will process the packet and push the reactive rule.
@@ -189,13 +191,13 @@ swO->>swC: Forward packet #35;n
 swC->>swC: Drop packet #35;n
 ```
 
-There are 2 flows that pushed by the controller:
+There are 2 flows that are pushed by the controller:
 - Forward packets from `swO` to social media services for `t=time_allow` with `priority=X`
 - Drop packets from `sw0` to social media services for `t=time_allow+time_block` with `priority=X-1`
 
-In order to set time limit, we used hard-timeouts. This type of timeout will keep the flow for certain time,
-no matter if it used or not. Since the forwarding flow has the higher priority than the dropping flow, the packet will
-be forwarded as long as the flow still exist. When the forwarding flow expires, the dropping flow will still there to
+In order to set time limit, we used hard-timeouts. This type of timeout will keep the flow for a certain time,
+no matter if it used or not. Since the forwarding flow has a higher priority than the dropping flow, the packet will
+be forwarded as long as the flow still exists. When the forwarding flow expires, the dropping flow will still be there to
 drop the packets for `time_block`. The reactive flow will be generated again when both flows have expired.
 
 - - -

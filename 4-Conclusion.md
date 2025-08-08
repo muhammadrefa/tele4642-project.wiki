@@ -1,13 +1,13 @@
 Conclusion
 ============
 
-In time-limiting social media access, SNACK works as intended. With a good network planning combined with the power of SDN and its flow tables, the process of blocking access from certain host can be done in a simple and centralised way.
+SNACK has proven successful in time-limiting social media access. With good network planning combined with the power of SDN and its flow tables, the process of blocking access from certain hosts can be achieved in a simple and centralised way.
 
-Hopefully, SNACK can helps you, the employer, in limiting social media access without fully forbid the employee in accessing it.
+Hopefully, SNACK can help thousands of employers, in limiting social media access and upscaling office productivity, without completely restricting online social media access.
 
 
 Future works
 --------------
 - Implement an API to set the target IP server
 - Implement an API to manually unblock a host
-- Show statistics for every hosts in the dashboard
+- Show statistics for every host on the dashboard

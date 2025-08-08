@@ -317,3 +317,134 @@ PING 10.2.4.1 (10.2.4.1) 56(84) bytes of data.
 20 packets transmitted, 20 received, 0% packet loss, time 19430ms
 rtt min/avg/max/mdev = 0.120/0.185/0.385/0.055 ms
 ```
+
+API
+---------------
+URL: `/snack/get/limited_host_status`  
+Method: `GET`  
+Sample response:
+```json
+{
+  "last_get": 0.4958373619997474,
+  "flow": [
+    {
+      "duration_sec": 5,
+      "priority": 12,
+      "hard_timeout": 15,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_src": "10.1.2.2",
+        "ipv4_dst": "10.2.1.1"
+      }
+    },
+    {
+      "duration_sec": 5,
+      "priority": 11,
+      "hard_timeout": 45,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_src": "10.1.2.2",
+        "ipv4_dst": "10.2.1.1"
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 3,
+      "hard_timeout": 0,
+      "match": {
+        "in_port": 1,
+        "eth_type": 2048,
+        "ipv4_src": [
+          "10.1.1.0",
+          "255.255.255.0"
+        ],
+        "ipv4_dst": "10.2.1.1"
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 3,
+      "hard_timeout": 0,
+      "match": {
+        "in_port": 1,
+        "eth_type": 2048,
+        "ipv4_src": [
+          "10.1.1.0",
+          "255.255.255.0"
+        ],
+        "ipv4_dst": "10.2.2.1"
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 2,
+      "hard_timeout": 0,
+      "match": {
+        "in_port": 2,
+        "eth_type": 2048,
+        "ipv4_dst": "10.2.1.1"
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 2,
+      "hard_timeout": 0,
+      "match": {
+        "in_port": 2,
+        "eth_type": 2048,
+        "ipv4_dst": "10.2.2.1"
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 2,
+      "hard_timeout": 0,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": [
+          "10.1.1.0",
+          "255.255.255.0"
+        ]
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 2,
+      "hard_timeout": 0,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": [
+          "10.1.2.0",
+          "255.255.255.0"
+        ]
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 1,
+      "hard_timeout": 0,
+      "match": {
+        "eth_type": 2054
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 1,
+      "hard_timeout": 0,
+      "match": {
+        "in_port": 1,
+        "eth_type": 2048
+      }
+    },
+    {
+      "duration_sec": 98,
+      "priority": 1,
+      "hard_timeout": 0,
+      "match": {
+        "in_port": 2,
+        "eth_type": 2048
+      }
+    }
+  ]
+}
+```

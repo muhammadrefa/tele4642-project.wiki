@@ -193,7 +193,7 @@ swC->>swC: Drop packet #35;n
 
 There are 2 flows that are pushed by the controller:
 - Forward packets from `swO` to social media services for `t=time_allow` with `priority=X`
-- Drop packets from `sw0` to social media services for `t=time_allow+time_block` with `priority=X-1`
+- Drop packets from `swO` to social media services for `t=time_allow+time_block` with `priority=X-1`
 
 In order to set time limit, we used hard-timeouts. This type of timeout will keep the flow for a certain time,
 no matter if it used or not. Since the forwarding flow has a higher priority than the dropping flow, the packet will

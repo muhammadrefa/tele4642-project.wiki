@@ -3,20 +3,15 @@ SNACK in Action
 
 Topology
 ---------
-```commandline
-mininet> links
-swCentral-eth2<->swO-eth3 (OK OK) 
-swCentral-eth1<->swS-eth3 (OK OK) 
-swISP-eth3<->facebook-eth0 (OK OK) 
-swISP-eth4<->google-eth0 (OK OK) 
-swISP-eth5<->m365-eth0 (OK OK) 
-swISP-eth1<->swCentral-eth3 (OK OK) 
-swISP-eth2<->twitter-eth0 (OK OK) 
-swO-eth1<->hostO0-eth0 (OK OK) 
-swO-eth2<->hostO1-eth0 (OK OK) 
-swS-eth1<->hostS0-eth0 (OK OK) 
-swS-eth2<->hostS1-eth0 (OK OK)
-```
+
+The topology is simulated using mininet.
+
+To get the list of network devices, `dump` command can be used inside the mininet CLI. The network devices that simulated are:
+- Hosts and switch inside the social media department (`hostS0`, `hostS1`, and `swS`)
+- Hosts and switch inside the other department (`hostO0`, `hostO1`, and `swO`)
+- Internet services (`facebook`, `google`, `m365`, `twitter`)
+- ISP switch (`swISP`)
+- Central switch (`swCentral`)
 
 ```commandline
 mininet> dump
@@ -33,6 +28,23 @@ mininet> dump
 <OVSSwitch swO: lo:127.0.0.1,swO-eth1:None,swO-eth2:None,swO-eth3:None pid=2418> 
 <OVSSwitch swS: lo:127.0.0.1,swS-eth1:None,swS-eth2:None,swS-eth3:None pid=2421> 
 <RemoteController{'ip': '192.168.56.1'} c0: 192.168.56.1:6653 pid=2387>
+```
+
+To see how every network devices connected we can use `links` command in the mininet CLI.
+
+```commandline
+mininet> links
+swCentral-eth2<->swO-eth3 (OK OK) 
+swCentral-eth1<->swS-eth3 (OK OK) 
+swISP-eth3<->facebook-eth0 (OK OK) 
+swISP-eth4<->google-eth0 (OK OK) 
+swISP-eth5<->m365-eth0 (OK OK) 
+swISP-eth1<->swCentral-eth3 (OK OK) 
+swISP-eth2<->twitter-eth0 (OK OK) 
+swO-eth1<->hostO0-eth0 (OK OK) 
+swO-eth2<->hostO1-eth0 (OK OK) 
+swS-eth1<->hostS0-eth0 (OK OK) 
+swS-eth2<->hostS1-eth0 (OK OK)
 ```
 
 Flow table
@@ -86,7 +98,7 @@ $ sudo ovs-ofctl dump-flows swO
 - `allow_time`: How long the user can access the site (in seconds)
 - `block_time`: How long the user will be blocked after accessing the service (in seconds)
 
-Without reactive flow
+Without reactive flow, packets from the other department to the social media services will be sent to the controller.
 ```commandline$ sudo ovs-ofctl dump-flows swCentral
  cookie=0x0, duration=3.474s, table=0, n_packets=0, n_bytes=0, priority=1,ip,nw_src=10.1.1.0/24,nw_dst=10.2.1.1 actions=output:"swCentral-eth3"
  cookie=0x0, duration=3.474s, table=0, n_packets=0, n_bytes=0, priority=1,ip,nw_src=10.1.1.0/24,nw_dst=10.2.2.1 actions=output:"swCentral-eth3"
@@ -98,7 +110,7 @@ Without reactive flow
  cookie=0x0, duration=3.474s, table=0, n_packets=0, n_bytes=0, priority=0,arp actions=FLOOD
 ```
 
-With reactive flow
+When a node inside the other department accessing a social media service, it will trigger the controller to push two reactive flows to the switch. The first flow is to forward the packet, and the second flow is to drop the packet with the longer timeout than the first one. Since the second flow has a lower priority than the first one, the packet will be forwarded to the internet.
 ```commandline
 $ sudo ovs-ofctl dump-flows swCentral
  cookie=0x0, duration=2.014s, table=0, n_packets=1, n_bytes=98, hard_timeout=10, priority=12,ip,nw_src=10.1.2.2,nw_dst=10.2.2.1 actions=output:"swCentral-eth3"
@@ -113,7 +125,7 @@ $ sudo ovs-ofctl dump-flows swCentral
  cookie=0x0, duration=61.063s, table=0, n_packets=0, n_bytes=0, priority=0,arp actions=FLOOD
 ```
 
-With reactive forwarding flow expired
+When the first flow expired, the second flow will drop the packet, blocking the access from the host in accessing the social media server.
 ```commandline
 $ sudo ovs-ofctl dump-flows swCentral
  cookie=0x0, duration=13.778s, table=0, n_packets=4, n_bytes=392, hard_timeout=30, priority=11,ip,nw_src=10.1.2.2,nw_dst=10.2.2.1 actions=drop
